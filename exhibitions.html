@@ -324,6 +324,41 @@
         <span>gallery@riznich.art</span>
     </div>
 </footer>
+        <!-- Окно для полноэкранного просмотра -->
+    <div id="lightbox">
+        <span class="close-btn">&times;</span>
+        <img src="" alt="Просмотр" id="lightbox-img">
+    </div>
+
+    <!-- Скрипт для открытия и закрытия фото -->
+    <script>
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeBtn = document.querySelector('.close-btn');
+        
+        // Находим все картинки в нашей галерее
+        const galleryImages = document.querySelectorAll('.photo-grid img');
+
+        // Добавляем клик на каждую фотографию
+        galleryImages.forEach(img => {
+            img.addEventListener('click', function() {
+                lightbox.style.display = 'flex'; // Показываем окно
+                lightboxImg.src = this.src;      // Берем ссылку на нажатую картинку
+            });
+        });
+
+        // Закрытие по клику на крестик
+        closeBtn.addEventListener('click', function() {
+            lightbox.style.display = 'none';
+        });
+
+        // Закрытие по клику на темный фон (в любом месте, кроме самой картинки)
+        lightbox.addEventListener('click', function(e) {
+            if (e.target !== lightboxImg) {
+                lightbox.style.display = 'none';
+            }
+        });
+    </script>
 
 </body>
 </html>
